@@ -1,0 +1,95 @@
+/* ============================================
+   STAR RATING - Pure CSS Implementation
+   
+   Von: Elyndra Valen
+   Für: Java Fleet Systems Consulting
+   
+   Keine externen Dependencies nötig!
+   ============================================ */
+
+/* === Container === */
+.star-rating {
+    display: inline-flex;
+    flex-direction: row-reverse;  /* Der Trick für den Hover-Effekt! */
+    gap: 0.25rem;
+}
+
+/* === Radio-Buttons verstecken === */
+.star-rating input[type="radio"] {
+    display: none;
+}
+
+/* === Label als Stern === */
+.star-rating label {
+    cursor: pointer;
+    font-size: 2.5rem;
+    color: #ddd;
+    transition: color 0.15s ease, transform 0.1s ease;
+    line-height: 1;
+}
+
+/* Unicode-Stern als Content */
+.star-rating label::before {
+    content: "★";
+}
+
+/* === Hover-Effekte === */
+
+/* Hover auf einzelnem Stern */
+.star-rating label:hover {
+    transform: scale(1.1);
+}
+
+/* Hover: Aktueller Stern und alle "davor" (wegen row-reverse: alle danach im DOM) */
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+    color: #ffdb4d;
+}
+
+/* === Ausgewählter Zustand === */
+
+/* Ausgewählter Stern und alle "davor" */
+.star-rating input:checked ~ label {
+    color: #ffc107;
+}
+
+/* Nach Hover: Bereits ausgewählte behalten ihre Farbe */
+.star-rating input:checked ~ label:hover,
+.star-rating input:checked ~ label:hover ~ label {
+    color: #ffc107;
+}
+
+/* === Readonly-Modus === */
+.star-rating.readonly label {
+    cursor: default;
+    pointer-events: none;
+}
+
+.star-rating.readonly label:hover {
+    transform: none;
+}
+
+/* === Focus-State für Accessibility === */
+.star-rating input:focus + label {
+    outline: 2px solid #007bff;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* === Animation bei Auswahl === */
+@keyframes star-pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+.star-rating input:checked + label {
+    animation: star-pop 0.3s ease;
+}
+
+/* === Responsive === */
+@media (max-width: 480px) {
+    .star-rating label {
+        font-size: 2rem;
+    }
+}

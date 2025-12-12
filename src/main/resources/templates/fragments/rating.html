@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html  xmlns="http://www.w3.org/1999/xhtml" 
+    xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- 
+    ★ Star Rating Fragment ★
+    
+    Parameter:
+    - fieldName: Name des Form-Feldes (z.B. "rating")
+    - currentValue: Aktueller Wert (0-5), bei 0 nichts ausgewählt
+    - isReadonly: true = nur Anzeige, false = klickbar
+    
+    Verwendung:
+    <div th:replace="~{fragments/rating :: stars('rating', ${rating}, false)}"></div>
+-->
+<div th:fragment="stars(fieldName, currentValue, isReadonly)" 
+     class="star-rating"
+     th:classappend="${isReadonly} ? 'readonly' : ''"
+     role="radiogroup"
+     th:aria-label="${'Bewertung: ' + (currentValue != null ? currentValue : 0) + ' von 5 Sternen'}">
+    
+    <!-- Stern 5 (höchste Bewertung) - WICHTIG: Reihenfolge 5→1 wegen CSS row-reverse! -->
+    <input type="radio" 
+           th:id="${fieldName + '-5'}" 
+           th:name="${fieldName}" 
+           value="5"
+           th:checked="${currentValue != null and currentValue == 5}"
+           th:disabled="${isReadonly}"
+           aria-label="5 von 5 Sternen"/>
+    <label th:for="${fieldName + '-5'}" title="5 Sterne - Ausgezeichnet!" aria-hidden="true"></label>
+    
+    <!-- Stern 4 -->
+    <input type="radio" 
+           th:id="${fieldName + '-4'}" 
+           th:name="${fieldName}" 
+           value="4"
+           th:checked="${currentValue != null and currentValue == 4}"
+           th:disabled="${isReadonly}"
+           aria-label="4 von 5 Sternen"/>
+    <label th:for="${fieldName + '-4'}" title="4 Sterne - Sehr gut!" aria-hidden="true"></label>
+    
+    <!-- Stern 3 -->
+    <input type="radio" 
+           th:id="${fieldName + '-3'}" 
+           th:name="${fieldName}" 
+           value="3"
+           th:checked="${currentValue != null and currentValue == 3}"
+           th:disabled="${isReadonly}"
+           aria-label="3 von 5 Sternen"/>
+    <label th:for="${fieldName + '-3'}" title="3 Sterne - Gut" aria-hidden="true"></label>
+    
+    <!-- Stern 2 -->
+    <input type="radio" 
+           th:id="${fieldName + '-2'}" 
+           th:name="${fieldName}" 
+           value="2"
+           th:checked="${currentValue != null and currentValue == 2}"
+           th:disabled="${isReadonly}"
+           aria-label="2 von 5 Sternen"/>
+    <label th:for="${fieldName + '-2'}" title="2 Sterne - Geht so" aria-hidden="true"></label>
+    
+    <!-- Stern 1 (niedrigste Bewertung) -->
+    <input type="radio" 
+           th:id="${fieldName + '-1'}" 
+           th:name="${fieldName}" 
+           value="1"
+           th:checked="${currentValue != null and currentValue == 1}"
+           th:disabled="${isReadonly}"
+           aria-label="1 von 5 Sternen"/>
+    <label th:for="${fieldName + '-1'}" title="1 Stern - Schlecht" aria-hidden="true"></label>
+    
+</div>
+
+</body>
+</html>
